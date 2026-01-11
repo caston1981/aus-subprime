@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1400">
+  <title>The Australian Subprime Mortgage Merry-Go-Round (2026)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a0f1a;
+      --bg-card: #131a2b;
+      --bg-card-hover: #1a2438;
+      --accent-red: #e63946;
+      --accent-orange: #f4a261;
+      --accent-gold: #e9c46a;
+      --accent-teal: #2a9d8f;
+      --accent-blue: #457b9d;
+      --text-primary: #f1faee;
+      --text-muted: #8899aa;
+      --bank-safe: #2a9d8f;
+      --super-danger: #e63946;
+      --flow-pipe: #3d5a80;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 40px;
+      background-image: 
+        radial-gradient(ellipse at 20% 20%, rgba(42, 157, 143, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(230, 57, 70, 0.08) 0%, transparent 50%);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    header::before {
+      content: '2026';
+      position: absolute;
+      top: -20px;
+      right: 50px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 120px;
+      font-weight: 500;
+      color: rgba(230, 57, 70, 0.1);
+      z-index: 0;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 15px;
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid var(--accent-red);
+      border-radius: 2px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .subtitle strong {
+      color: var(--accent-orange);
+      font-weight: 600;
+    }
+
+    /* Column Headers */
+    .column-headers {
+      display: grid;
+      grid-template-columns: 200px 280px 1fr 280px;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .col-header {
+      text-align: center;
+      padding: 16px 20px;
+      background: var(--bg-card);
+      border-radius: 8px;
+      border-bottom: 3px solid var(--accent-blue);
+    }
+
+    .col-header.danger {
+      border-bottom-color: var(--accent-red);
+    }
+
+    .col-header.safe {
+      border-bottom-color: var(--bank-safe);
+    }
+
+    .col-header span {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .col-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    /* Main Flow */
+    .main-flow {
+      display: grid;
+      grid-template-columns: 200px 280px 1fr 280px;
+      gap: 30px;
+      align-items: start;
+      position: relative;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 24px;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 24px;
+    }
+
+    .card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Homeowner Column */
+    .homeowner-section {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .homeowner-card .card-icon {
+      background: linear-gradient(135deg, var(--accent-blue), var(--flow-pipe));
+    }
+
+    .loan-type {
+      background: rgba(230, 57, 70, 0.1);
+      border: 1px solid rgba(230, 57, 70, 0.3);
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 12px;
+    }
+
+    .loan-type strong {
+      color: var(--accent-red);
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .loan-type ul {
+      list-style: none;
+      color: var(--text-muted);
+    }
+
+    .loan-type li::before {
+      content: '⚠';
+      margin-right: 6px;
+      font-size: 10px;
+    }
+
+    /* Lenders Column */
+    .lenders-section {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .bank-card {
+      border-left: 4px solid var(--bank-safe);
+    }
+
+    .bank-card .card-icon {
+      background: linear-gradient(135deg, var(--bank-safe), #1d7a70);
+    }
+
+    .bank-names {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .bank-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      padding: 4px 8px;
+      background: rgba(42, 157, 143, 0.2);
+      border-radius: 4px;
+      color: var(--bank-safe);
+    }
+
+    .nonbank-card {
+      border-left: 4px solid var(--accent-orange);
+    }
+
+    .nonbank-card .card-icon {
+      background: linear-gradient(135deg, var(--accent-orange), #e07941);
+    }
+
+    .strategy-badge {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .strategy-safe {
+      background: rgba(42, 157, 143, 0.2);
+      color: var(--bank-safe);
+    }
+
+    .strategy-risk {
+      background: rgba(244, 162, 97, 0.2);
+      color: var(--accent-orange);
+    }
+
+    /* Arrow between banks */
+    .warehouse-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 0;
+      position: relative;
+    }
+
+    .warehouse-arrow::before {
+      content: '';
+      position: absolute;
+      width: 2px;
+      height: 100%;
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--accent-gold) 0px,
+        var(--accent-gold) 4px,
+        transparent 4px,
+        transparent 8px
+      );
+    }
+
+    .warehouse-label {
+      background: var(--bg-dark);
+      padding: 6px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--accent-gold);
+      border: 1px solid var(--accent-gold);
+      border-radius: 4px;
+      z-index: 1;
+    }
+
+    /* RAMS Banner */
+    .rams-banner {
+      grid-column: 1 / 3;
+      background: linear-gradient(90deg, var(--accent-red), #c1121f);
+      border-radius: 8px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 10px;
+      box-shadow: 0 4px 20px rgba(230, 57, 70, 0.3);
+    }
+
+    .rams-banner .amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 900;
+    }
+
+    .rams-banner .label {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .rams-banner .year {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(0,0,0,0.2);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      margin-left: auto;
+    }
+
+    /* Securitisation Column */
+    .securitisation-section {
+      position: relative;
+    }
+
+    .pipe-system {
+      position: relative;
+      padding: 30px;
+      background: var(--bg-card);
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .pipe-header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .pipe-header h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .pipe-header p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .spv-box {
+      background: linear-gradient(135deg, var(--flow-pipe), #2c4a6e);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .spv-box::before,
+    .spv-box::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      width: 4px;
+      height: 20px;
+      background: var(--flow-pipe);
+      transform: translateX(-50%);
+    }
+
+    .spv-box::before { top: -20px; }
+    .spv-box::after { bottom: -20px; }
+
+    .spv-box h5 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .spv-box span {
+      font-size: 11px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* Tranches */
+    .tranches {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tranche {
+      display: flex;
+      align-items: center;
+      padding: 14px 18px;
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tranche::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+    }
+
+    .tranche-aaa {
+      background: rgba(42, 157, 143, 0.15);
+    }
+    .tranche-aaa::before { background: var(--bank-safe); }
+
+    .tranche-mezzanine {
+      background: rgba(244, 162, 97, 0.15);
+    }
+    .tranche-mezzanine::before { background: var(--accent-orange); }
+
+    .tranche-equity {
+      background: rgba(230, 57, 70, 0.15);
+    }
+    .tranche-equity::before { background: var(--accent-red); }
+
+    .tranche-info {
+      flex: 1;
+    }
+
+    .tranche-name {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .tranche-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .tranche-rating {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(0,0,0,0.3);
+    }
+
+    .tranche-arrow {
+      width: 40px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 18px;
+    }
+
+    /* Investors Column */
+    .investors-section {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .super-card {
+      border: 2px solid var(--accent-red);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .super-card::before {
+      content: 'EXPOSED';
+      position: absolute;
+      top: 12px;
+      right: -30px;
+      background: var(--accent-red);
+      color: white;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      padding: 4px 40px;
+      transform: rotate(45deg);
+      letter-spacing: 1px;
+    }
+
+    .super-card .card-icon {
+      background: linear-gradient(135deg, var(--accent-red), #c1121f);
+    }
+
+    .super-logos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .super-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      padding: 6px 10px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 4px;
+      color: var(--text-muted);
+    }
+
+    .buyer-card {
+      padding: 16px;
+    }
+
+    .buyer-card h5 {
+      font-size: 13px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .buyer-card h5::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .buyer-safe h5::before { background: var(--bank-safe); }
+    .buyer-mezz h5::before { background: var(--accent-orange); }
+    .buyer-equity h5::before { background: var(--accent-red); }
+
+    .buyer-card p {
+      font-size: 11px;
+      color: var(--text-muted);
+      padding-left: 16px;
+    }
+
+    /* Funding Circle */
+    .funding-loop {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .funding-circle {
+      width: 140px;
+      height: 140px;
+      border: 3px solid var(--accent-gold);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(233, 196, 106, 0.4); }
+      50% { box-shadow: 0 0 0 15px rgba(233, 196, 106, 0); }
+    }
+
+    .funding-circle .amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .funding-circle .label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .loop-arrow {
+      position: absolute;
+      top: -15px;
+      font-size: 20px;
+      color: var(--accent-gold);
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* Risk Footer */
+    .risk-footer {
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .risks-box {
+      background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(230, 57, 70, 0.05));
+      border: 1px solid rgba(230, 57, 70, 0.3);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .risks-box h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .risks-box h4::before {
+      content: '⚠';
+      font-size: 24px;
+    }
+
+    .risk-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .risk-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .risk-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: var(--accent-red);
+      color: white;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .result-box {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .result-box h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .result-items {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .result-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+    }
+
+    .result-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .result-safe .result-icon {
+      background: rgba(42, 157, 143, 0.2);
+    }
+
+    .result-danger .result-icon {
+      background: rgba(230, 57, 70, 0.2);
+    }
+
+    .result-safe span { color: var(--bank-safe); }
+    .result-danger span { color: var(--accent-red); font-weight: 700; }
+
+    /* Flow arrows decoration */
+    .flow-connector {
+      position: absolute;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Responsive note */
+    .view-note {
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 12px;
+      margin-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Investigation</div>
+      <h1>The Australian Subprime<br>Mortgage Merry-Go-Round</h1>
+      <p class="subtitle">How Your Super Fund Buys Risky Home Loans — <strong>The Big Short, Down Under</strong></p>
+    </header>
+
+    <div class="column-headers">
+      <div class="col-header">
+        <span>Step 1</span>
+        <h3>The Borrower</h3>
+      </div>
+      <div class="col-header safe">
+        <span>Step 2</span>
+        <h3>The Lenders</h3>
+      </div>
+      <div class="col-header">
+        <span>Step 3</span>
+        <h3>The Money Plumbing</h3>
+      </div>
+      <div class="col-header danger">
+        <span>Step 4</span>
+        <h3>The Investors</h3>
+      </div>
+    </div>
+
+    <div class="main-flow">
+      <!-- Column 1: Homeowner -->
+      <div class="homeowner-section">
+        <div class="card homeowner-card">
+          <div class="card-icon">🏠</div>
+          <h4>The Homeowner</h4>
+          <p>You, me, or anyone trying to buy a home in Australia's expensive property market.</p>
+        </div>
+        <div class="loan-type">
+          <strong>Needs "Non-Conforming" Loan</strong>
+          <ul>
+            <li>Self-employed</li>
+            <li>Impaired credit history</li>
+            <li>High LVR (>80%)</li>
+            <li>Complex income</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Column 2: Lenders -->
+      <div class="lenders-section">
+        <div class="card bank-card">
+          <div class="card-icon">🏛️</div>
+          <h4>Big Four Banks</h4>
+          <p>Provide warehouse funding but don't hold the risk on their books.</p>
+          <div class="bank-names">
+            <span class="bank-tag">Westpac</span>
+            <span class="bank-tag">CBA</span>
+            <span class="bank-tag">NAB</span>
+            <span class="bank-tag">ANZ</span>
+          </div>
+          <div class="strategy-badge strategy-safe">✓ Offload Risk & Capital</div>
+        </div>
+        
+        <div class="warehouse-arrow">
+          <span class="warehouse-label">WAREHOUSE $$$</span>
+        </div>
+
+        <div class="card nonbank-card">
+          <div class="card-icon">💳</div>
+          <h4>Non-Bank Lenders</h4>
+          <p>Originate loans to borrowers banks won't touch directly.</p>
+          <div class="bank-names">
+            <span class="bank-tag">Liberty</span>
+            <span class="bank-tag">La Trobe</span>
+            <span class="bank-tag">Pepper Money</span>
+            <span class="bank-tag">Firstmac</span>
+          </div>
+          <div class="strategy-badge strategy-risk">↗ Originate & Distribute</div>
+        </div>
+      </div>
+
+      <!-- Column 3: Securitisation -->
+      <div class="securitisation-section">
+        <div class="pipe-system">
+          <div class="pipe-header">
+            <h4>Loan Origination, Bundling & Slicing</h4>
+            <p>Individual mortgages are pooled together and divided into risk layers</p>
+          </div>
+
+          <div class="spv-box">
+            <h5>Securitisation SPV</h5>
+            <span>Special Purpose Vehicle</span>
+          </div>
+
+          <div class="tranches">
+            <div class="tranche tranche-aaa">
+              <div class="tranche-info">
+                <div class="tranche-name">Senior Tranches</div>
+                <div class="tranche-desc">First in line for repayment, lowest risk</div>
+              </div>
+              <div class="tranche-rating">AAA</div>
+              <div class="tranche-arrow">→</div>
+            </div>
+
+            <div class="tranche tranche-mezzanine">
+              <div class="tranche-info">
+                <div class="tranche-name">Mezzanine Tranches</div>
+                <div class="tranche-desc">Higher yield, absorbs losses after equity</div>
+              </div>
+              <div class="tranche-rating">BBB</div>
+              <div class="tranche-arrow">→</div>
+            </div>
+
+            <div class="tranche tranche-equity">
+              <div class="tranche-info">
+                <div class="tranche-name">Equity / Junior Tranches</div>
+                <div class="tranche-desc">First loss position, highest yield</div>
+              </div>
+              <div class="tranche-rating">NR</div>
+              <div class="tranche-arrow">→</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 4: Investors -->
+      <div class="investors-section">
+        <div class="card super-card">
+          <div class="card-icon">🐷</div>
+          <h4>Australian Super Funds</h4>
+          <p>Your retirement savings, managed by industry and retail funds.</p>
+          <div class="super-logos">
+            <span class="super-logo">AustralianSuper</span>
+            <span class="super-logo">Aware</span>
+            <span class="super-logo">Hostplus</span>
+            <span class="super-logo">UniSuper</span>
+            <span class="super-logo">REST</span>
+            <span class="super-logo">Cbus</span>
+          </div>
+        </div>
+
+        <div class="card buyer-card buyer-safe">
+          <h5>Senior Buyers</h5>
+          <p>Super funds buy "safe" AAA layers. Low yield, low risk... supposedly.</p>
+        </div>
+
+        <div class="card buyer-card buyer-mezz">
+          <h5>Mezzanine Buyers</h5>
+          <p>Private credit funds (owned by super) chase higher yields here.</p>
+        </div>
+
+        <div class="card buyer-card buyer-equity">
+          <h5>Equity Buyers</h5>
+          <p>Private credit & credit funds take first-loss positions for maximum yield.</p>
+        </div>
+
+        <div class="funding-loop">
+          <div class="funding-circle">
+            <span class="loop-arrow">↻</span>
+            <span class="amount">$Billions</span>
+            <span class="label">in Funding<br>Flows Back</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RAMS Banner -->
+    <div style="display: grid; grid-template-columns: 480px 1fr; gap: 30px; margin-top: 30px;">
+      <div class="rams-banner">
+        <span class="amount">$21.4B</span>
+        <span class="label">RAMS Portfolio Sold<br>by Westpac</span>
+        <span class="year">2025</span>
+      </div>
+      <div></div>
+    </div>
+
+    <!-- Risk Footer -->
+    <div class="risk-footer">
+      <div class="risks-box">
+        <h4>The Risks (2026)</h4>
+        <ul class="risk-list">
+          <li>
+            <span class="risk-num">1</span>
+            <span><strong>Rising Defaults</strong> — Sustained high interest rates push borrowers to breaking point</span>
+          </li>
+          <li>
+            <span class="risk-num">2</span>
+            <span><strong>Valuation Shock</strong> — Private credit assets are hard to value until defaults crystallize</span>
+          </li>
+          <li>
+            <span class="risk-num">3</span>
+            <span><strong>Liquidity Crunch</strong> — Super funds may struggle to exit illiquid positions</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="result-box">
+        <h4>THE RESULT</h4>
+        <div class="result-items">
+          <div class="result-item result-safe">
+            <div class="result-icon">🏛️</div>
+            <span>Banks are "safe" — risk has been transferred</span>
+          </div>
+          <div class="result-item result-danger">
+            <div class="result-icon">🐷</div>
+            <span>Super funds hold the bag — YOUR retirement</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="view-note">
+      Best viewed on desktop at 1400px width or above
+    </div>
+  </div>
+</body>
+</html>
